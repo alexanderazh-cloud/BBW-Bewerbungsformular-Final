@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo-Bewerbungsformular für ein Praktikum – Webhook-Test mit fiktiven Daten.">
+  <title>Praktikum bewerben | NOVA Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#hauptinhalt"><span aria-hidden="true">✳</span> NOVA/STUDIO</a>
+        <a class="backend-link" id="backendLink" href="https://webhook.site/" target="_blank" rel="noopener noreferrer">Backend öffnen ↗</a>
+      </div>
+    </header>
+    <main class="application-panel" id="hauptinhalt">
+      <div class="application-inner">
+        <header class="form-intro">
+          <div class="heading-row">
+            <div>
+              <span class="demo-label">SCHULPROJEKT · TEST</span>
+              <h1>Praktikumsbewerbung</h1>
+            </div>
+            <button type="button" id="fillDemo" class="test-button">Testdaten einsetzen</button>
+          </div>
+          <p class="demo-notice" role="note">Öffentlicher Webhook: Nur fiktive Daten und die Test-PDF verwenden. <span class="required-star">*</span> Pflichtfeld.</p>
+          <div class="endpoint-settings">
+            <label for="endpointUrl" class="form-label">Webhook-Testadresse</label>
+            <div class="endpoint-row">
+              <input id="endpointUrl" class="form-control" type="url" autocomplete="off" placeholder="https://webhook.site/…">
+              <button type="button" id="configureEndpoint" class="test-button">Verbinden</button>
+            </div>
+            <p id="endpointStatus" class="form-hint" role="status">Noch nicht verbunden. Nur erfundene Testdaten verwenden.</p>
+          </div>
+        </header>
+
+        <form id="applicationForm" action="#" method="post" enctype="multipart/form-data" autocomplete="off" target="_blank" rel="noopener">
+          <!-- ABSCHNITT 01 -->
+          <fieldset class="form-section">
+            <legend class="section-heading"><span class="section-number">01</span><span>Persönliche Angaben</span></legend>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="gender" class="form-label">Geschlecht <span class="optional">(freiwillig)</span></label>
+                <select class="form-select" id="gender" name="geschlecht">
+                  <option value="" selected>Bitte auswählen</option>
+                  <option value="weiblich">Weiblich</option>
+                  <option value="maennlich">Männlich</option>
+                  <option value="divers">Divers</option>
+                  <option value="keine-angabe">Keine Angabe</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="birthdate" class="form-label">Geburtsdatum <span class="optional">(freiwillig)</span></label>
+                <input class="form-control" id="birthdate" name="geburtsdatum" type="date">
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="firstName" class="form-label">Vorname <span class="required-star">*</span></label>
+                <input class="form-control" id="firstName" name="vorname" type="text" placeholder="z. B. Alex" minlength="2" maxlength="60" required>
+                <div class="invalid-feedback">Mindestens 2 Zeichen.</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="lastName" class="form-label">Nachname <span class="required-star">*</span></label>
+                <input class="form-control" id="lastName" name="nachname" type="text" placeholder="z. B. Muster" minlength="2" maxlength="60" required>
+                <div class="invalid-feedback">Mindestens 2 Zeichen.</div>
+              </div>
+              <div class="col-12 col-md-8">
+                <label for="street" class="form-label">Strasse <span class="required-star">*</span></label>
+                <input class="form-control" id="street" name="strasse" type="text" placeholder="z. B. Bahnhofstrasse" maxlength="100" required>
+                <div class="invalid-feedback">Strasse fehlt.</div>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="houseNo" class="form-label">Hausnummer <span class="required-star">*</span></label>
+                <input class="form-control" id="houseNo" name="hausnummer" type="text" placeholder="z. B. 12a" maxlength="12" required>
+                <div class="invalid-feedback">Hausnummer fehlt.</div>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="zip" class="form-label">PLZ <span class="required-star">*</span></label>
+                <input class="form-control" id="zip" name="plz" type="text" inputmode="numeric" placeholder="8400" pattern="[0-9]{4}" maxlength="4" title="Bitte genau vier Ziffern eingeben." required>
+                <div class="invalid-feedback">Bitte genau vier Ziffern eingeben.</div>
+              </div>
+              <div class="col-12 col-md-8">
+                <label for="city" class="form-label">Ort <span class="required-star">*</span></label>
+                <input class="form-control" id="city" name="ort" type="text" placeholder="z. B. Winterthur" maxlength="80" required>
+                <div class="invalid-feedback">Ort fehlt.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ABSCHNITT 02 -->
+          <fieldset class="form-section">
+            <legend class="section-heading"><span class="section-number">02</span><span>Kontakt</span></legend>
+            <div class="row g-3">
+              <div class="col-12 col-lg-7">
+                <label for="email" class="form-label">E-Mail-Adresse <span class="required-star">*</span></label>
+                <input class="form-control" id="email" name="email" type="email" placeholder="name@beispiel.ch" required>
+                <div class="invalid-feedback">E-Mail-Adresse prüfen.</div>
+              </div>
+              <div class="col-12 col-lg-5">
+                <label for="phone" class="form-label">Handynummer <span class="required-star">*</span></label>
+                <input class="form-control" id="phone" name="handy" type="tel" inputmode="tel" placeholder="+41 79 123 45 67" pattern="[+0-9 \(\)\-]{9,22}" title="9 bis 22 Zeichen: Ziffern, +, Leerzeichen, Klammern oder Bindestriche." required>
+                <div class="invalid-feedback">Telefonnummer prüfen.</div>
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block" id="contactLabel">Kontaktpräferenz <span class="required-star">*</span></span>
+                <div class="row g-2" role="radiogroup" aria-labelledby="contactLabel">
+                  <div class="col-12 col-sm-6">
+                    <label class="choice-card">
+                      <input type="radio" name="kontaktart" value="email" required>
+                      <span class="choice-icon" aria-hidden="true">✉</span>
+                      <span>E-Mail </span>
+                    </label>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label class="choice-card">
+                      <input type="radio" name="kontaktart" value="telefon" required>
+                      <span class="choice-icon" aria-hidden="true">☎</span>
+                      <span>Telefon </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ABSCHNITT 03 -->
+          <fieldset class="form-section">
+            <legend class="section-heading"><span class="section-number">03</span><span>Bewerbungsunterlagen</span></legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="motivation" class="form-label">Motivationsschreiben <span class="required-star">*</span></label>
+                <textarea class="form-control" id="motivation" name="motivation" rows="6" minlength="40" maxlength="2500" placeholder="Deine Motivation" aria-describedby="motivationHint" required></textarea>
+                <div class="d-flex justify-content-between gap-3 form-hint" id="motivationHint"><span>Mindestens 40 Zeichen</span><span id="charCount">0 / 2500</span></div>
+                <div class="invalid-feedback">Schreibe mindestens 40 Zeichen.</div>
+              </div>
+              <div class="col-12">
+                <label for="cv" class="form-label">Lebenslauf als PDF <span class="required-star">*</span></label>
+                <div class="upload-wrap">
+                  <span class="upload-symbol" aria-hidden="true">↥</span>
+                  <div class="upload-content">
+                    <span>PDF, max. 10 MB</span>
+                    <input class="form-control" id="cv" name="lebenslauf" type="file" accept=".pdf,application/pdf" aria-describedby="cvHint" required>
+                    <span id="cvHint" class="file-feedback">Noch keine Datei gewählt.</span>
+                    <div class="invalid-feedback">Bitte eine PDF-Datei mit maximal 10 MB auswählen.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="portfolio" class="form-label">Portfolio-URL <span class="optional">(freiwillig)</span></label>
+                <input class="form-control" id="portfolio" name="portfolio" type="url" placeholder="https://meine-arbeiten.ch">
+                <div class="invalid-feedback">Bitte eine vollständige URL mit https:// eingeben.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ABSCHNITT 04 -->
+          <fieldset class="form-section final-section">
+            <legend class="section-heading"><span class="section-number">04</span><span>Datenschutz</span></legend>
+            <p class="privacy-link"><a href="https://www.mozilla.org/de/privacy/websites/" target="_blank" rel="noopener noreferrer">Datenschutz (Beispiellink) ↗</a> – gilt nicht für dieses Schulprojekt.</p>
+            <div class="form-check privacy-check">
+              <input class="form-check-input" type="checkbox" id="privacy" name="datenschutz" value="akzeptiert" required>
+              <label class="form-check-label" for="privacy">Ich akzeptiere die Demo-Bedingungen und übermittle nur fiktive Testdaten. <span class="required-star">*</span></label>
+              <div class="invalid-feedback">Bitte bestätige die Datenschutzangabe.</div>
+            </div>
+            <div class="submit-area">
+              <button type="submit" id="submitBtn" class="submit-button" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
+                BEWERBUNG ABSENDEN
+                <span aria-hidden="true">↗</span>
+              </button>
+              <p class="submit-note">Server-Antwort öffnet sich in einem neuen Tab.</p>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
