@@ -1419,8 +1419,95 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
+<style>
+  #backendEditBtn {
+    margin-left: 8px;
+  }
+
+  .config-card[hidden] {
+    display: none !important;
+  }
+
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const defaultUrl =
+    "https://webhook.site/f41186ca-4c94-40fe-ac77-78a693e88d83";
+
+  const panel = document.querySelector(".config-card");
+  const actions = document.querySelector(".topbar-actions");
+
+  const input = document.getElementById("webhookUrl");
+  const save = document.getElementById("saveWebhookBtn");
+  const clear = document.getElementById("clearWebhookBtn");
+  const demo = document.getElementById("fillDemoBtn");
+
+  if (!panel || !actions || !input || !save) return;
+
+  const saved = localStorage.getItem("bbwWebhookUrl");
+
+  input.value = /^https:\/\/webhook\.site\/[a-z0-9-]+$/i.test(saved || "")
+    ? saved
+    : defaultUrl;
+
+  save.click();
+
+  panel.hidden = true;
+
+  const edit = document.createElement("button");
+  edit.id = "backendEditBtn";
+  edit.type = "button";
+  edit.className = "btn btn-sm btn-outline-light";
+  edit.textContent = "Backend bearbeiten";
+  edit.setAttribute("aria-expanded", "false");
+
+  actions.appendChild(edit);
+
+  if (demo) actions.appendChild(demo);
+
+  edit.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+
+    edit.textContent = panel.hidden
+      ? "Backend bearbeiten"
+      : "Schliessen";
+
+    edit.setAttribute("aria-expanded", String(!panel.hidden));
+
+    if (!panel.hidden) {
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
+    }
+  });
+
+  save.addEventListener("click", () => {
+    if (/^https:\/\/webhook\.site\/[a-z0-9-]+$/i.test(input.value.trim())) {
+      panel.hidden = true;
+      edit.textContent = "Backend bearbeiten";
+      edit.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  if (clear) {
+    clear.textContent = "Zurücksetzen";
+
+    clear.addEventListener("click", (event) => {
+      event.stopImmediatePropagation();
+      input.value = defaultUrl;
+      save.click();
+    }, true);
+  }
+});
+</script>
 </body>
 </html>
+
 
 
 
