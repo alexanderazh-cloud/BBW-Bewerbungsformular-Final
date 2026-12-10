@@ -11,8 +11,679 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261210112909" />
-  <script defer src="app.js?v=20261210112909"></script>
+  
+  
+<style>
+:root{
+  --bg:#07111f;
+  --bg-2:#0b1a2d;
+  --card:rgba(14, 28, 48, .60);
+  --card-border:rgba(255,255,255,.10);
+  --text:#edf4ff;
+  --muted:#a7bbd7;
+  --line:rgba(255,255,255,.08);
+  --primary:#67a9ff;
+  --primary-2:#8f73ff;
+  --success:#46d39a;
+  --danger:#ff8d96;
+  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --radius-xl:28px;
+  --radius-lg:20px;
+  --radius-md:16px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(103,169,255,.10), transparent 35%),
+    radial-gradient(circle at top right, rgba(143,115,255,.10), transparent 30%),
+    linear-gradient(180deg, var(--bg), #050c16 60%, #040913);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.bg-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  opacity:.95;
+  pointer-events:none;
+}
+
+.ambient{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(70px);
+  z-index:0;
+  pointer-events:none;
+}
+
+.ambient-1{
+  width:300px;
+  height:300px;
+  left:-90px;
+  top:120px;
+  background:rgba(103,169,255,.16);
+}
+
+.ambient-2{
+  width:340px;
+  height:340px;
+  right:-100px;
+  top:360px;
+  background:rgba(143,115,255,.14);
+}
+
+.ambient-3{
+  width:280px;
+  height:280px;
+  left:45%;
+  bottom:-80px;
+  background:rgba(70,211,154,.10);
+}
+
+.scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0;
+  z-index:60;
+  background:linear-gradient(90deg,var(--primary),var(--primary-2),#72ffd2);
+  box-shadow:0 0 24px rgba(103,169,255,.65);
+}
+
+.hero-shell,
+main{
+  position:relative;
+  z-index:2;
+}
+
+.container{
+  position:relative;
+  z-index:2;
+}
+
+.glass{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+
+.topbar{
+  border-radius:999px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:34px;
+}
+
+.brand-wrap{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-mark{
+  width:52px;
+  height:52px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:1.25rem;
+  background:linear-gradient(135deg, rgba(103,169,255,.18), rgba(143,115,255,.22));
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.brand-title{
+  font-weight:800;
+  letter-spacing:.02em;
+}
+
+.brand-subtitle{
+  color:var(--muted);
+  font-size:.94rem;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  gap:28px;
+  align-items:stretch;
+}
+
+.hero-copy,
+.hero-panel{
+  padding:30px;
+  border-radius:var(--radius-xl);
+}
+
+.eyebrow,
+.section-kicker{
+  color:#8dd2ff;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-size:.78rem;
+  font-weight:700;
+}
+
+.display-title{
+  margin:14px 0 16px;
+  font-size:clamp(2.4rem, 5vw, 5rem);
+  line-height:.95;
+  font-weight:800;
+}
+
+.display-title span{
+  background:linear-gradient(90deg,#ffffff,#91c6ff,#beacff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-text{
+  color:var(--muted);
+  font-size:1.08rem;
+  line-height:1.75;
+  max-width:60ch;
+}
+
+.hero-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:24px;
+}
+
+.info-pill,
+.counter-pill,
+.file-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  font-size:.92rem;
+}
+
+.hero-panel{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.mini-stat{
+  display:grid;
+  gap:6px;
+}
+
+.mini-label{
+  color:var(--muted);
+  font-size:.82rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.mini-value{
+  font-weight:600;
+  line-height:1.55;
+}
+
+.mini-divider{
+  height:1px;
+  background:var(--line);
+  margin:18px 0;
+}
+
+.config-card,
+.form-card{
+  border-radius:var(--radius-xl);
+  padding:28px;
+}
+
+.config-card{
+  margin-top:28px;
+  margin-bottom:28px;
+}
+
+.section-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.small-head{
+  margin-bottom:22px;
+}
+
+.section-title,
+.form-title{
+  margin:4px 0 0;
+  font-size:1.5rem;
+  font-weight:800;
+}
+
+.helper-text{
+  color:var(--muted);
+  font-size:.88rem;
+  margin-top:8px;
+}
+
+.form-shell{
+  perspective:1400px;
+}
+
+.form-card{
+  transform-style:preserve-3d;
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.form-card:hover{
+  border-color:rgba(255,255,255,.16);
+}
+
+.form-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:10px;
+}
+
+.form-card-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border-radius:999px;
+  padding:10px 14px;
+  background:linear-gradient(135deg, rgba(103,169,255,.12), rgba(143,115,255,.12));
+  border:1px solid rgba(255,255,255,.12);
+  color:#d8ebff;
+}
+
+.form-section{
+  padding:24px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.form-section:last-of-type{
+  border-bottom:none;
+}
+
+.form-label{
+  color:#dbeaff;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.form-control,
+.form-select{
+  min-height:56px;
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:16px;
+  padding:14px 16px;
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow:none !important;
+}
+
+.form-control::placeholder{
+  color:rgba(228,239,255,.45);
+}
+
+.form-control:focus,
+.form-select:focus{
+  border-color:rgba(103,169,255,.85);
+  background:rgba(255,255,255,.075);
+  transform:translateY(-1px);
+  box-shadow:0 0 0 4px rgba(103,169,255,.12) !important;
+  color:var(--text);
+}
+
+.form-select{
+  cursor:pointer;
+}
+
+.form-select option{
+  color:#0f1726;
+}
+
+.text-area{
+  min-height:170px;
+  resize:vertical;
+}
+
+.textarea-meta,
+.file-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.contact-choice-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.choice-input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+.choice-card{
+  min-height:120px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.045);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  color:#dfeeff;
+  cursor:pointer;
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+.choice-card i{
+  font-size:1.45rem;
+}
+
+.choice-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(103,169,255,.55);
+  background:rgba(255,255,255,.07);
+}
+
+.choice-input:checked + .choice-card{
+  border-color:rgba(103,169,255,.95);
+  background:linear-gradient(180deg, rgba(103,169,255,.17), rgba(143,115,255,.11));
+  box-shadow:0 12px 30px rgba(103,169,255,.16);
+  transform:translateY(-3px);
+}
+
+.contact-feedback{
+  opacity:0;
+  height:0;
+  margin-top:6px;
+  transition:all .2s ease;
+}
+
+.was-validated .contact-choice-grid:has(.choice-input:invalid) + .contact-feedback{
+  opacity:1;
+  height:auto;
+}
+
+.privacy-box{
+  display:grid;
+  gap:18px;
+  padding:22px;
+  border-radius:22px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.privacy-link{
+  color:#9fd0ff;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.privacy-link:hover{
+  color:#cce4ff;
+  text-decoration:underline;
+}
+
+.form-check{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:0;
+}
+
+.form-check-input{
+  margin-top:2px;
+  width:1.2rem;
+  height:1.2rem;
+  border-radius:.4rem !important;
+  cursor:pointer;
+}
+
+.form-check-label{
+  color:#e7f1ff;
+}
+
+.submit-row{
+  padding-top:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.submit-note{
+  color:var(--muted);
+  max-width:52ch;
+  line-height:1.7;
+}
+
+.btn{
+  border-radius:16px;
+  font-weight:700;
+  transition:transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.btn-soft{
+  border-color:rgba(255,255,255,.12);
+  color:#e8f3ff;
+  background:rgba(255,255,255,.04);
+}
+
+.btn-soft:hover{
+  border-color:rgba(103,169,255,.55);
+  background:rgba(255,255,255,.07);
+  color:#fff;
+}
+
+.btn-glow,
+.btn-submit{
+  border:none;
+  color:#fff;
+  background:linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow:0 14px 40px rgba(103,169,255,.27);
+}
+
+.btn-glow:hover,
+.btn-submit:hover{
+  filter:brightness(1.06);
+  box-shadow:0 18px 50px rgba(103,169,255,.32);
+}
+
+.btn-submit{
+  min-width:240px;
+  padding:16px 20px;
+}
+
+.btn-submit-inner{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+.invalid-feedback{
+  font-size:.88rem;
+}
+
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid,
+.form-control.is-invalid,
+.form-select.is-invalid{
+  border-color:rgba(255,141,150,.95);
+  background:rgba(255,141,150,.07);
+}
+
+.was-validated .form-control:valid,
+.was-validated .form-select:valid,
+.form-control.is-valid,
+.form-select.is-valid{
+  border-color:rgba(70,211,154,.95);
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .8s ease, transform .8s ease;
+}
+
+.reveal.in-view{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media (max-width: 991.98px){
+  .hero-grid{
+    grid-template-columns:1fr;
+  }
+
+  .section-head{
+    flex-direction:column;
+  }
+
+  .topbar{
+    border-radius:24px;
+  }
+}
+
+@media (max-width: 767.98px){
+  .hero-copy,
+  .hero-panel,
+  .config-card,
+  .form-card{
+    padding:20px;
+  }
+
+  .display-title{
+    font-size:2.55rem;
+  }
+
+  .contact-choice-grid{
+    grid-template-columns:1fr;
+  }
+
+  .form-card-head,
+  .submit-row,
+  .topbar{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .btn-submit{
+    width:100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  *{
+    animation:none !important;
+    transition:none !important;
+  }
+
+  .reveal{
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
+
+body {
+    background: #07111f !important;
+    color: #edf4ff !important;
+    color-scheme: dark;
+}
+.hero-text, .hero-badges, .brand-subtitle {
+    display: none !important;
+}
+.hero-grid {
+    grid-template-columns: 1fr auto;
+}
+.hero-panel {
+    min-width: 190px;
+}
+.hero-panel > :not(:first-child) {
+    display: none;
+}
+.display-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+}
+.form-card {
+    transform: none !important;
+    background: rgba(12,24,42,.88);
+}
+.bg-canvas {
+    position: fixed;
+    inset: 0;
+    opacity: 1;
+    pointer-events: none;
+}
+.choice-input:focus-visible + .choice-card {
+    outline: 3px solid #67a9ff;
+}
+.form-control:hover, .form-select:hover {
+    border-color: #67a9ff;
+}
+@media(max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media(prefers-reduced-motion: reduce) {
+    .bg-canvas {
+        display: none;
+    }
+}
+</style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -45,7 +716,7 @@
       <section class="hero-grid">
         <div class="hero-copy reveal">
           <div class="eyebrow">Praktikumsbewerbung · Frontend & Form UX</div>
-          <h1 class="display-title">Bewerben – aber <span>stilvoll</span>.</h1>
+          <h1 class="display-title">Praktikumsbewerbung</h1>
           <p class="hero-text">
             Ein visuell starkes Bewerbungsformular mit klarer Struktur, starker Validierung,
             elegantem Motion-Design und einem algorithmischen 3D-Hintergrund.
@@ -135,7 +806,7 @@
             </div>
           </div>
 
-          <form id="applicationForm" method="post" enctype="multipart/form-data" autocomplete="on" target="_blank" novalidate>
+          <form id="applicationForm" method="post" enctype="multipart/form-data" autocomplete="off" target="_blank" novalidate>
             <section class="form-section reveal">
               <div class="section-head small-head">
                 <div>
@@ -212,7 +883,7 @@
 
                 <div class="col-12 col-md-6">
                   <label for="phone" class="form-label">Handy-Nummer</label>
-                  <input type="tel" id="phone" name="handy" class="form-control" pattern="^\+?[0-9\s\/()-]{8,25}$" required />
+                  <input type="tel" id="phone" name="handy" class="form-control" pattern="\+?[0-9 ]{8,25}" required />
                   <div class="invalid-feedback">Bitte gültige Handy-Nummer eingeben.</div>
                 </div>
 
@@ -337,6 +1008,332 @@
       </section>
     </div>
   </main>
+<script>
+const form = document.getElementById("applicationForm");
+const webhookInput = document.getElementById("webhookUrl");
+const saveWebhookBtn = document.getElementById("saveWebhookBtn");
+const clearWebhookBtn = document.getElementById("clearWebhookBtn");
+const openWebhookBtn = document.getElementById("openWebhookBtn");
+const fillDemoBtn = document.getElementById("fillDemoBtn");
+const statusLabel = document.getElementById("statusLabel");
+const motivation = document.getElementById("motivation");
+const motivationCounter = document.getElementById("motivationCounter");
+const cvInput = document.getElementById("cv");
+const fileNameBadge = document.getElementById("fileNameBadge");
+const birthDate = document.getElementById("birthDate");
+const scrollProgress = document.getElementById("scrollProgress");
+const tiltShell = document.getElementById("tiltShell");
+const formCard = document.querySelector(".form-card");
+const submitBtn = document.getElementById("submitBtn");
+
+const STORAGE_KEY = "bbwWebhookUrl";
+
+function dashboardUrlFromWebhook(url) {
+  const match = url.match(/webhook\.site\/([a-z0-9-]+)/i);
+  return match ? `https://webhook.site/#!/view/${match[1]}` : "https://webhook.site/";
+}
+
+function setStatus(text) {
+  statusLabel.textContent = text;
+}
+
+function saveWebhook() {
+  const value = webhookInput.value.trim();
+  if (!value) {
+    localStorage.removeItem(STORAGE_KEY);
+    form.removeAttribute("action");
+    openWebhookBtn.href = "https://webhook.site/";
+    setStatus("Webhook fehlt");
+    webhookInput.classList.add("is-invalid");
+    return;
+  }
+
+  const valid = /^https:\/\/webhook\.site\/[a-z0-9-]+$/i.test(value);
+  if (!valid) {
+    webhookInput.classList.add("is-invalid");
+    setStatus("Webhook ungültig");
+    return;
+  }
+
+  webhookInput.classList.remove("is-invalid");
+  localStorage.setItem(STORAGE_KEY, value);
+  form.action = value;
+  openWebhookBtn.href = dashboardUrlFromWebhook(value);
+  setStatus("Webhook verbunden");
+}
+
+function loadWebhook() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    webhookInput.value = saved;
+    form.action = saved;
+    openWebhookBtn.href = dashboardUrlFromWebhook(saved);
+    setStatus("Webhook geladen");
+  } else {
+    setStatus("Bereit");
+  }
+}
+
+function clearWebhook() {
+  webhookInput.value = "";
+  localStorage.removeItem(STORAGE_KEY);
+  form.removeAttribute("action");
+  openWebhookBtn.href = "https://webhook.site/";
+  setStatus("Webhook gelöscht");
+}
+
+function setMaxBirthDate() {
+  const today = new Date().toISOString().split("T")[0];
+  birthDate.max = today;
+}
+
+function updateMotivationCounter() {
+  const length = motivation.value.length;
+  motivationCounter.textContent = `${length} / 1200`;
+}
+
+function validatePdf() {
+  const file = cvInput.files[0];
+  if (!file) {
+    fileNameBadge.textContent = "Keine Datei gewählt";
+    cvInput.setCustomValidity("");
+    return;
+  }
+
+  const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
+  const withinLimit = file.size <= 10 * 1024 * 1024;
+
+  fileNameBadge.textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+
+  if (!isPdf) {
+    cvInput.setCustomValidity("Bitte nur PDF-Dateien hochladen.");
+    fileNameBadge.textContent = "Ungültig – nur PDF erlaubt";
+  } else if (!withinLimit) {
+    cvInput.setCustomValidity("Die Datei darf maximal 10 MB gross sein.");
+    fileNameBadge.textContent = "Ungültig – Datei zu gross";
+  } else {
+    cvInput.setCustomValidity("");
+  }
+}
+
+function fillDemoData() {
+  document.getElementById("gender").value = "Mann";
+  document.getElementById("firstName").value = "Alexander";
+  document.getElementById("lastName").value = "Muster";
+  document.getElementById("street").value = "Bahnhofstrasse";
+  document.getElementById("houseNumber").value = "12A";
+  document.getElementById("zip").value = "8400";
+  document.getElementById("city").value = "Winterthur";
+  document.getElementById("email").value = "alexander.muster@example.com";
+  document.getElementById("phone").value = "+41 79 123 45 67";
+  document.getElementById("birthDate").value = "2007-03-18";
+  document.getElementById("contactEither").checked = true;
+  document.getElementById("portfolio").value = "https://example.com/portfolio";
+  document.getElementById("privacyAccepted").checked = false;
+
+  motivation.value =
+    "Ich interessiere mich sehr für dieses Praktikum, weil ich mein Wissen in Webentwicklung, Gestaltung und digitalen Prozessen vertiefen möchte. Besonders spannend finde ich die Verbindung von Technik, Benutzererlebnis und sauberer Umsetzung im Frontend. Ich arbeite motiviert, lerne schnell und möchte praktische Erfahrung sammeln.";
+
+  updateMotivationCounter();
+  setStatus("Testdaten eingefügt");
+}
+
+function handleSubmit(event) {
+  form.classList.add("was-validated");
+  validatePdf();
+
+  const contactChecked = document.querySelector('input[name="kontaktart"]:checked');
+  if (!contactChecked) {
+    document.querySelector(".contact-feedback")?.classList.add("d-block");
+  }
+
+  if (!form.checkValidity()) {
+    event.preventDefault();
+    event.stopPropagation();
+    setStatus("Formular unvollständig");
+    return;
+  }
+
+  if (!/^https:\/\/webhook\.site\/[a-z0-9-]+$/i.test(form.getAttribute("action") || "")) {
+    event.preventDefault();
+    webhookInput.classList.add("is-invalid");
+    setStatus("Zuerst Webhook verbinden");
+    webhookInput.focus();
+    return;
+  }
+
+  setStatus("Wird gesendet...");
+  submitBtn.disabled = true;
+  setTimeout(() => {
+    submitBtn.disabled = false;
+    setStatus("POST gestartet - Inbox kontrollieren");
+  }, 1500);
+}
+
+function setupReveal() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("in-view");
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
+
+function setupTilt() {
+  if (!tiltShell || !formCard) return;
+
+  tiltShell.addEventListener("pointermove", (event) => {
+    const rect = tiltShell.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * 8;
+    const rotateX = (0.5 - y) * 7;
+    formCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+  });
+
+  tiltShell.addEventListener("pointerleave", () => {
+    formCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+}
+
+function updateScrollProgress() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+  scrollProgress.style.width = `${progress}%`;
+}
+
+function setupCanvasBackground() {
+  const canvas = document.getElementById("bgCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let width = 0;
+  let height = 0;
+  let scrollFactor = 0;
+  let mouseX = 0;
+  let mouseY = 0;
+
+  const points = Array.from({ length: 90 }, () => {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(Math.random() * 2 - 1);
+    const radius = 180 + Math.random() * 180;
+    return {
+      x: radius * Math.sin(phi) * Math.cos(theta),
+      y: radius * Math.cos(phi),
+      z: radius * Math.sin(phi) * Math.sin(theta)
+    };
+  });
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function project(point, time) {
+    const angleY = time * 0.00018 + scrollFactor * 0.3;
+    const angleX = time * 0.00012 + mouseY * 0.0000009;
+    const angleZ = time * 0.00008 + mouseX * 0.0000007;
+
+    let x = point.x;
+    let y = point.y;
+    let z = point.z;
+
+    let x1 = x * Math.cos(angleY) - z * Math.sin(angleY);
+    let z1 = x * Math.sin(angleY) + z * Math.cos(angleY);
+
+    let y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+    let z2 = y * Math.sin(angleX) + z1 * Math.cos(angleX);
+
+    let x3 = x1 * Math.cos(angleZ) - y2 * Math.sin(angleZ);
+    let y3 = x1 * Math.sin(angleZ) + y2 * Math.cos(angleZ);
+
+    const depth = 420 / (420 + z2 + 220);
+    return {
+      x: x3 * depth + width * 0.85,
+      y: y3 * depth + height / 2,
+      z: z2,
+      depth
+    };
+  }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, width, height);
+
+    const projected = points.map((p) => project(p, time));
+
+    for (let i = 0; i < projected.length; i++) {
+      for (let j = i + 1; j < projected.length; j++) {
+        const dx = projected[i].x - projected[j].x;
+        const dy = projected[i].y - projected[j].y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 120) {
+          const alpha = 1 - distance / 120;
+          ctx.strokeStyle = `rgba(130, 190, 255, ${alpha * 0.48})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(projected[i].x, projected[i].y);
+          ctx.lineTo(projected[j].x, projected[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    projected.forEach((p) => {
+      const r = Math.max(1.2, 3.4 * p.depth);
+      const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3);
+      gradient.addColorStop(0, "rgba(186, 223, 255, 0.95)");
+      gradient.addColorStop(1, "rgba(103, 169, 255, 0)");
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r * 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  requestAnimationFrame(draw);
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("scroll", () => {
+    scrollFactor = window.scrollY * 0.002;
+  });
+  window.addEventListener("pointermove", (event) => {
+    mouseX = event.clientX - width / 2;
+    mouseY = event.clientY - height / 2;
+  });
+}
+
+saveWebhookBtn.addEventListener("click", saveWebhook);
+clearWebhookBtn.addEventListener("click", clearWebhook);
+fillDemoBtn.addEventListener("click", fillDemoData);
+motivation.addEventListener("input", updateMotivationCounter);
+cvInput.addEventListener("change", validatePdf);
+form.addEventListener("submit", handleSubmit);
+window.addEventListener("scroll", updateScrollProgress);
+
+loadWebhook();
+setMaxBirthDate();
+updateMotivationCounter();
+
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setupCanvasBackground();
+updateScrollProgress();
+
+</script>
 </body>
 </html>
+
 
