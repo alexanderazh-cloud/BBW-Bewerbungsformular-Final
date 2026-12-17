@@ -55,3 +55,4 @@ $('generate').onclick=async()=>{$('generate').disabled=true;msg('aiStatus','Entw
 form.addEventListener('submit',async e=>{e.preventDefault();validate();form.classList.add('was-validated');if(!form.reportValidity())return;$('submitBtn').disabled=true;msg('submitStatus','Wird gespeichert …');try{const d=await call(new FormData(form));if(!d.id)throw Error('Keine Speicherbestätigung erhalten.');msg('receipt','Referenz: '+d.id);msg('submitStatus','Gespeichert.');$('success').showModal()}catch(e){msg('submitStatus',e.message)}finally{$('submitBtn').disabled=false}});$('closeSuccess').onclick=()=>$('success').close();$('submitBtn').disabled=false;validate();
 </script><script src="motion.js?v=world2"></script>
 <script src="world.js?v=2"></script></body></html>
+<!-- ATLAS-WORLD-20261217104939 -->
